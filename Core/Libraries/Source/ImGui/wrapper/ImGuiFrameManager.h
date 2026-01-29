@@ -27,32 +27,24 @@ class FrameManager
 {
   public:
     static void BeginFrame();
-    // TheSuperHackers @info jurassicLizard 27/01/2026 The following static function
-    // calls ImGui::EndFrame() and ImGui::Render() but does NOT call
-    // ImGui::RenderDrawData(draw_data). The latter is not part of this wrapper
-    // by design (separation of concerns) and must be called explicitly. This is to be done
-    // when sending draw data off to the GPU to be drawn on screen, which in our case happens in DX8Wrapper::End_Scene()
     static void EndFrame();
 
   private:
     static bool s_frameOpen;
 };
 
-class FrameGuard {
-public:
-  FrameGuard() {
-    FrameManager::BeginFrame();
-  }
+class FrameGuard
+{
+  public:
+    FrameGuard() { FrameManager::BeginFrame(); }
 
-  ~FrameGuard() {
-    FrameManager::EndFrame();
-  }
+    ~FrameGuard() { FrameManager::EndFrame(); }
 
-// TODO change this to rule of 5 and use delete instead of declaring without definition once
-// we are using a C++11 or higher C++ Standard
-private:
-  FrameGuard(const FrameGuard&);
-  FrameGuard& operator=(const FrameGuard&);
+    // TODO change this to rule of 5 and use delete instead of declaring without
+    // definition once we are using a C++11 or higher C++ Standard
+  private:
+    FrameGuard(const FrameGuard &);
+    FrameGuard &operator=(const FrameGuard &);
 };
 } // namespace ImGui
 } // namespace rts
