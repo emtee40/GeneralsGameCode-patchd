@@ -766,7 +766,6 @@ void GameClient::update( void )
 	}
 
 
-
 	{
 		USE_PERF_TIMER(GameClient_draw)
 
