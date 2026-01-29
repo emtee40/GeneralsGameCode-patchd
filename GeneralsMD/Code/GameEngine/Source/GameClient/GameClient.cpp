@@ -35,7 +35,6 @@
 #ifdef RTS_HAS_IMGUI
 #include "imgui.h"
 #include "ImGuiFrameManager.h"
-#include "dx8wrapper.h"
 #endif
 
 #include "Common/ActionManager.h"
