@@ -60,14 +60,8 @@ W3DDefaultDraw::W3DDefaultDraw(Thing *thing, const ModuleData* moduleData) : Dra
 	{
 		m_renderObject = W3DDisplay::m_assetManager->Create_Render_Obj(getDrawable()->getTemplate()->getLTAName().str(), getDrawable()->getScale(), 0);
 
-		Shadow::ShadowTypeInfo shadowInfo;
-		// TheSuperHackers @fix Stubbjax 30/01/2026 Allocate less memory in the W3DProjectedShadowManager by initializing shadow name to an empty string.
-		shadowInfo.m_ShadowName[0] = '\0';
+		Shadow::ShadowTypeInfo shadowInfo = Shadow::ShadowTypeInfo();
 		shadowInfo.m_type=(ShadowType)SHADOW_VOLUME;
-		shadowInfo.m_sizeX=0;	//use defaults
-		shadowInfo.m_sizeY=0;
-		shadowInfo.m_offsetX=0;
-		shadowInfo.m_offsetY=0;
   		m_shadow = TheW3DShadowManager->addShadow(m_renderObject, &shadowInfo);
 
 
