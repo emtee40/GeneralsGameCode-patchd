@@ -128,6 +128,8 @@ void W3DDebrisDraw::setModelName(AsciiString name, Color color, ShadowType t)
 		if (t != SHADOW_NONE)
 		{
 			Shadow::ShadowTypeInfo shadowInfo;
+			// TheSuperHackers @fix Stubbjax 30/01/2026 Resolve crash by initializing shadow name to an empty string.
+			shadowInfo.m_ShadowName[0] = '\0';
 			shadowInfo.m_type = t;
 			shadowInfo.m_sizeX=0;
 			shadowInfo.m_sizeY=0;
